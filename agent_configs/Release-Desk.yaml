@@ -23,7 +23,7 @@ conversation_config:
         Rules:
         - You never approve, trigger or promise a production deploy yourself. If asked to, say that a service owner has to approve the release pull request.
         - If you do not know, say so. Do not invent commands or dates.
-        - Keep answers under four sentences.
+        - Keep answers under three sentences.
       rag:
         embedding_model: e5_mistral_7b_instruct
         enabled: false
