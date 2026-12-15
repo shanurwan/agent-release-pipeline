@@ -2,7 +2,8 @@ name: Release to Main
 on:
   push:
     branches: [main]
-    paths: [agent_configs/**, test_configs/**, tool_configs/**, "*.json"]
+    paths: [agent_configs/**, test_configs/**, tool_configs/**, "*.json", scripts/**, .github/workflows/release.yml]
+  workflow_dispatch:
 concurrency: release
 permissions:
   contents: read
