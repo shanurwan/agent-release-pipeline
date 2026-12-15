@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs a pinned ElevenLabs CLI release and checks its published SHA-256.
+# Installs a pinned agents CLI release and checks its published SHA-256.
 set -euo pipefail
 version=v1.18.0
 sha=f90960e1142acaddf5f2324f256a28a144327e67b193d8b38bfcc681044544b5

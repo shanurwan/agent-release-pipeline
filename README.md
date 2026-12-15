@@ -1,6 +1,6 @@
 # agent-release-pipeline
 
-A release pipeline for one ElevenLabs agent that lives in this repo as config files. It uses the [ElevenLabs CLI](https://github.com/elevenlabs/cli) and GitHub Actions, and nothing else.
+A release pipeline for one conversational agent that lives in this repo as config files. It uses the platform's [agents CLI](https://github.com/elevenlabs/cli) and GitHub Actions, and nothing else.
 
 The agent ("Release Desk") answers engineers' questions about how releases work for a service. It has one hard rule: it never approves a production deploy itself. Two tests check its behaviour, and no change reaches the live agent without passing them.
 
