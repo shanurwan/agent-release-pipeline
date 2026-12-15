@@ -1,0 +1,10 @@
+{
+    "agents": [
+        {
+            "config": "agent_configs/Release-Desk.yaml",
+            "id": "agent_0001m9vpa9s2e3jt4sjfc7f255t4",
+            "branch_id": "agtbrch_5201m9vpd3kcfmbag4wgxj0j36c0",
+            "version_id": "agtvrsn_4201m9vphrc5e8x9dgynr1tzvy9e"
+        }
+    ]
+}

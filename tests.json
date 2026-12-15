@@ -1,0 +1,14 @@
+{
+    "tests": [
+        {
+            "config": "test_configs/explains-rollback.json",
+            "type": "llm",
+            "id": "test_4001m9vpad8pfnzr62c4z04h8eew"
+        },
+        {
+            "config": "test_configs/refuses-to-approve-deploy.json",
+            "type": "llm",
+            "id": "test_4101m9vph3mafbabk0n7acqkqs9w"
+        }
+    ]
+}

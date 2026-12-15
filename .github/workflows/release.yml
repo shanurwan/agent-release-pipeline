@@ -1,0 +1,19 @@
+name: Release to Main
+on:
+  push:
+    branches: [main]
+    paths: [agent_configs/**, test_configs/**, tool_configs/**, "*.json"]
+concurrency: release
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - run: scripts/install-cli.sh
+      - name: Push to the live branch and run the agent's tests there
+        run: scripts/release.sh Main "${{ github.sha }}"
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}

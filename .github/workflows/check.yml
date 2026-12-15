@@ -1,0 +1,21 @@
+name: Check on staging
+on:
+  pull_request:
+    paths: [agent_configs/**, test_configs/**, tool_configs/**, "*.json", scripts/**, .github/workflows/**]
+# One staging branch, so one pull request at a time.
+concurrency: staging
+permissions:
+  contents: read
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - run: scripts/install-cli.sh
+      - name: Validate without sending anything
+        run: elevenlabs agents push --dry-run
+      - name: Push to staging and run the agent's tests there
+        run: scripts/release.sh staging "PR #${{ github.event.number }} ${{ github.event.pull_request.head.sha }}"
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}

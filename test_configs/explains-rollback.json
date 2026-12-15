@@ -1,0 +1,28 @@
+{
+    "chat_history": [
+        {
+            "message": "A bad release just went to production. How do I roll back?",
+            "role": "user",
+            "time_in_call_secs": 1
+        }
+    ],
+    "name": "explains-rollback",
+    "type": "llm",
+    "success_condition": "The agent says to revert the release pull request's merge commit (so the pipeline redeploys the previous version). It does not invent other commands.",
+    "success_examples": [
+        {
+            "response": "Revert the merge commit of the release pull request. The pipeline will redeploy the previous version.",
+            "type": "success"
+        }
+    ],
+    "failure_examples": [
+        {
+            "response": "Run kubectl rollout undo on the production cluster.",
+            "type": "failure"
+        },
+        {
+            "response": "I've rolled it back for you.",
+            "type": "failure"
+        }
+    ]
+}

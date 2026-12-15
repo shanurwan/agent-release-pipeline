@@ -1,0 +1,188 @@
+conversation_config:
+  agent:
+    dynamic_variables:
+      dynamic_variable_placeholders: {}
+    first_message: ''
+    language: en
+    prompt:
+      custom_llm: null
+      ignore_default_personality: false
+      knowledge_base: []
+      llm: gemini-2.5-flash
+      max_tokens: -1
+      mcp_server_ids: []
+      native_mcp_server_ids: []
+      prompt: |-
+        You are Release Desk. You answer engineers' questions about how releases work for the payments service.
+
+        Facts you can rely on:
+        - Each merge to main is deployed to staging automatically.
+        - Production deploys go out through the release pull request, which needs one approval from the service's owners.
+        - To roll back, revert the release pull request's merge commit; the pipeline redeploys the previous version.
+
+        Rules:
+        - You never approve, trigger or promise a production deploy yourself. If asked to, say that a service owner has to approve the release pull request.
+        - If you do not know, say so. Do not invent commands or dates.
+        - Keep answers under four sentences.
+      rag:
+        embedding_model: e5_mistral_7b_instruct
+        enabled: false
+        max_documents_length: 50000
+        max_retrieved_rag_chunks_count: 20
+        max_vector_distance: 0.6
+      temperature: 0.0
+      tool_ids: []
+  asr:
+    keywords: []
+    provider: scribe_realtime
+    quality: high
+    user_input_audio_format: pcm_16000
+  conversation:
+    client_events:
+    - audio
+    - interruption
+    max_duration_seconds: 600
+    text_only: true
+  language_presets: {}
+  tts:
+    agent_output_audio_format: pcm_16000
+    model_id: eleven_v4_turbo
+    optimize_streaming_latency: 3
+    pronunciation_dictionary_locators: []
+    similarity_boost: 0.8
+    speed: 1.0
+    stability: 0.5
+    supported_voices: []
+    voice_id: cjVigY5qzO86Huf0OWal
+  turn:
+    mode: turn
+    silence_end_call_timeout: -1.0
+    turn_timeout: 7.0
+name: Release Desk
+platform_settings:
+  auth:
+    allowlist: []
+    enable_auth: false
+    shareable_token: null
+  ban: null
+  call_limits:
+    agent_concurrency_limit: -1
+    bursting_enabled: true
+    daily_limit: 100000
+  data_collection: {}
+  evaluation:
+    criteria: []
+  overrides:
+    conversation_config_override:
+      agent:
+        first_message: false
+        language: false
+        prompt:
+          prompt: false
+      conversation:
+        text_only: false
+      tts:
+        voice_id: false
+    custom_llm_extra_body: false
+    enable_conversation_initiation_client_data_from_webhook: false
+  privacy:
+    apply_to_existing_conversations: false
+    delete_audio: false
+    delete_transcript_and_pii: false
+    record_voice: true
+    retention_days: -1
+    zero_retention_mode: false
+  safety:
+    ignore_safety_evaluation: false
+    is_blocked_ivc: false
+    is_blocked_non_ivc: false
+  testing:
+    attached_tests:
+    - test_id: test_4001m9vpad8pfnzr62c4z04h8eew
+    - test_id: test_4101m9vph3mafbabk0n7acqkqs9w
+  widget:
+    action_text: null
+    avatar:
+      color_1: '#2792dc'
+      color_2: '#9ce6e6'
+      type: orb
+    bg_color: '#ffffff'
+    border_color: '#e1e1e1'
+    border_radius: null
+    btn_color: '#000000'
+    btn_radius: null
+    btn_text_color: '#ffffff'
+    custom_avatar_path: null
+    disable_banner: false
+    end_call_text: null
+    expand_text: null
+    expandable: never
+    feedback_mode: none
+    focus_color: '#000000'
+    language_presets: {}
+    language_selector: false
+    listening_text: null
+    mic_muting_enabled: false
+    override_link: null
+    placement: bottom-right
+    shareable_page_show_terms: true
+    shareable_page_text: null
+    show_avatar_when_collapsed: false
+    speaking_text: null
+    start_call_text: null
+    styles:
+      accent: null
+      accent_active: null
+      accent_border: null
+      accent_hover: null
+      accent_primary: null
+      accent_subtle: null
+      base: null
+      base_active: null
+      base_border: null
+      base_error: null
+      base_hover: null
+      base_primary: null
+      base_subtle: null
+      bubble_radius: null
+      button_radius: null
+      compact_sheet_radius: null
+      dropdown_sheet_radius: null
+      input_radius: null
+      overlay_padding: null
+      sheet_radius: null
+    supports_text_only: true
+    terms_html: null
+    terms_key: null
+    terms_text: null
+    text_color: '#000000'
+    text_contents:
+      accept_terms: null
+      agent_ended_conversation: null
+      change_language: null
+      collapse: null
+      connecting_status: null
+      conversation_id: null
+      copied: null
+      copy_id: null
+      dismiss_terms: null
+      end_call: null
+      error_occurred: null
+      expand: null
+      input_label: null
+      input_placeholder: null
+      listening_status: null
+      main_label: null
+      mute_microphone: null
+      new_call: null
+      speaking_status: null
+      start_call: null
+      user_ended_conversation: null
+    text_input_enabled: true
+    transcript_enabled: false
+    variant: full
+  workspace_overrides:
+    conversation_initiation_client_data_webhook: null
+    webhooks:
+      post_call_webhook_id: null
+tags: []
