@@ -16,6 +16,8 @@ jobs:
       - name: Validate without sending anything
         run: elevenlabs agents push --dry-run
       - name: Push to staging and run the agent's tests there
-        run: scripts/release.sh staging "PR #${{ github.event.number }} ${{ github.event.pull_request.head.sha }}"
+        run: scripts/release.sh staging "pull request $PR at $SHA"
         env:
+          PR: ${{ github.event.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
